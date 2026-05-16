@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>U.S. Paper Group | Recycling Brokers</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy:   #0C447C;
+    --red:    #B7202A;
+    --green:  #3B6D11;
+    --white:  #FFFFFF;
+    --offwhite: #F5F4F0;
+    --gray:   #888780;
+    --dark:   #111820;
+    --light-gray: #E8E6DF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--white);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--white);
+    border-bottom: 3px solid var(--navy);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 72px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 14px; text-decoration: none;
+  }
+
+  .nav-stripes {
+    display: flex; gap: 3px; height: 38px; align-items: stretch;
+  }
+  .nav-stripes span {
+    width: 5px; border-radius: 2px;
+  }
+  .s1, .s2 { background: var(--red); }
+  .s3 { background: var(--navy); }
+
+  .nav-leaf {
+    width: 28px; height: 36px;
+  }
+
+  .nav-text-block { line-height: 1; }
+  .nav-top {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--navy);
+    letter-spacing: 1px;
+    display: block;
+  }
+  .nav-bottom {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--red);
+    letter-spacing: 1px;
+    display: block;
+  }
+  .nav-tag {
+    font-size: 7px;
+    letter-spacing: 2px;
+    color: var(--gray);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--dark);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color .2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 2px; background: var(--red);
+    transform: scaleX(0); transition: transform .25s;
+  }
+  .nav-links a:hover { color: var(--navy); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    background: var(--red);
+    color: var(--white) !important;
+    padding: 10px 24px;
+    border-radius: 2px;
+    font-family: 'Barlow Condensed', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: background .2s !important;
+  }
+  .nav-cta:hover { background: var(--navy) !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 72px;
+  }
+
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,0.02) 0px,
+        rgba(255,255,255,0.02) 1px,
+        transparent 1px,
+        transparent 60px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.02) 0px,
+        rgba(255,255,255,0.02) 1px,
+        transparent 1px,
+        transparent 60px
+      );
+  }
+
+  .hero-red-bar {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 8px; background: var(--red);
+  }
+  .hero-red-bar2 {
+    position: absolute; left: 8px; top: 0; bottom: 0;
+    width: 4px; background: var(--red); opacity: .5;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .hero-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 2px;
+    background: var(--red);
+  }
+
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(52px, 6vw, 84px);
+    line-height: .95;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 em {
+    color: var(--red);
+    font-style: normal;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 44px;
+    font-weight: 300;
+  }
+
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+    padding: 16px 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background .2s, transform .2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #8f1820; transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 15px 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    border: 2px solid rgba(255,255,255,0.4);
+    transition: border-color .2s, background .2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+  /* Hero right: stat cards */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 28px 24px;
+    transition: background .2s;
+  }
+  .stat-card:hover { background: rgba(255,255,255,0.1); }
+  .stat-card:first-child {
+    grid-column: span 2;
+    background: var(--red);
+    border-color: var(--red);
+  }
+
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 48px;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--dark);
+    border-top: 3px solid var(--red);
+    padding: 14px 0;
+    overflow: hidden;
+  }
+  .ticker-inner {
+    display: flex; gap: 0;
+    animation: ticker 22s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-inner span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    padding: 0 40px;
+  }
+  .ticker-inner .dot {
+    color: var(--red); padding: 0;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 100px 48px; }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 2px;
+    background: var(--red);
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(38px, 4vw, 58px);
+    color: var(--navy);
+    text-transform: uppercase;
+    line-height: 1;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+  }
+
+  .section-sub {
+    font-size: 17px;
+    color: var(--gray);
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 560px;
+  }
+
+  /* ── SERVICES ── */
+  .services { background: var(--offwhite); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: 48px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .25s;
+  }
+  .service-card:hover { transform: translateY(-4px); }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--navy);
+    transform: scaleX(0);
+    transition: transform .3s;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 52px; height: 52px;
+    margin-bottom: 24px;
+  }
+
+  .service-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+  }
+
+  .service-card p {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── WHY US ── */
+  .why {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+
+  .why-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
+  .why-item {
+    display: flex; align-items: flex-start; gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .why-item:first-child { border-top: 1px solid rgba(255,255,255,0.1); }
+
+  .why-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    color: var(--red);
+    letter-spacing: 2px;
+    min-width: 28px;
+    padding-top: 3px;
+  }
+  .why-text h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    color: var(--white);
+  }
+  .why-text p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .why-right {
+    display: flex; flex-direction: column; gap: 24px;
+  }
+
+  .metric-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 32px;
+    border-radius: 4px;
+    border-left: 4px solid var(--red);
+  }
+  .metric-big {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 54px;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .metric-label {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+  }
+
+  .why .section-title { color: var(--white); }
+
+  /* ── MATERIALS ── */
+  .materials { background: var(--white); }
+
+  .materials-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 60px;
+  }
+
+  .mat-card {
+    border: 2px solid var(--light-gray);
+    border-radius: 4px;
+    padding: 32px 24px;
+    text-align: center;
+    transition: border-color .2s, box-shadow .2s;
+    cursor: default;
+  }
+  .mat-card:hover {
+    border-color: var(--navy);
+    box-shadow: 0 8px 32px rgba(12,68,124,0.1);
+  }
+  .mat-icon { font-size: 36px; margin-bottom: 16px; display: block; }
+  .mat-card h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .mat-card p {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .process { background: var(--offwhite); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 60px;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 32px; left: 12.5%; right: 12.5%;
+    height: 2px;
+    background: var(--light-gray);
+    z-index: 0;
+  }
+
+  .step {
+    text-align: center;
+    padding: 0 24px;
+    position: relative; z-index: 1;
+  }
+
+  .step-num {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 24px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    position: relative;
+  }
+  .step:last-child .step-num { background: var(--green); }
+
+  .step h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .step p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    background: var(--red);
+    padding: 72px 48px;
+    text-align: center;
+  }
+  .cta-band h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(36px, 4vw, 60px);
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+  }
+  .cta-band p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+  .btn-white {
+    background: var(--white);
+    color: var(--red);
+    padding: 18px 48px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    display: inline-block;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-white:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.2); }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--white); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 60px;
+    align-items: start;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 28px; }
+
+  .contact-item {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 24px;
+    border: 1px solid var(--light-gray);
+    border-radius: 4px;
+  }
+  .contact-item-icon {
+    width: 44px; height: 44px;
+    background: var(--navy);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
+  }
+  .contact-item h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 4px;
+  }
+  .contact-item p {
+    font-size: 16px;
+    color: var(--navy);
+    font-weight: 500;
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid var(--light-gray);
+    border-radius: 2px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    color: var(--dark);
+    background: var(--offwhite);
+    outline: none;
+    transition: border-color .2s;
+  }
+  .contact-form input:focus,
+  .contact-form select:focus,
+  .contact-form textarea:focus {
+    border-color: var(--navy);
+    background: var(--white);
+  }
+  .contact-form textarea { min-height: 140px; resize: vertical; }
+  .contact-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .btn-submit {
+    background: var(--navy);
+    color: var(--white);
+    padding: 18px 40px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background .2s;
+    align-self: flex-start;
+  }
+  .btn-submit:hover { background: var(--red); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 60px 48px 32px;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 32px;
+  }
+
+  .footer-brand p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+    margin-top: 16px;
+    font-weight: 300;
+    max-width: 280px;
+  }
+
+  .footer-col h5 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .footer-col a:hover { color: var(--white); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+  }
+  .footer-flags {
+    display: flex; gap: 6px;
+  }
+  .footer-flag {
+    width: 7px; height: 32px; border-radius: 2px;
+  }
+
+  /* Footer logo */
+  .footer-logo {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 4px;
+  }
+  .footer-logo .nav-stripes { height: 30px; }
+  .footer-logo .nav-stripes span { width: 4px; }
+  .footer-logo .nav-top { font-size: 17px; }
+  .footer-logo .nav-bottom { font-size: 17px; }
+
+  /* Animate on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-stripes">
+      <span class="s1"></span>
+      <span class="s2"></span>
+      <span class="s3"></span>
+    </div>
+    <svg class="nav-leaf" viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22,68 Q4,44 8,20 Q20,2 36,10 Q54,2 58,24 Q64,50 40,68 Q30,75 22,68Z" fill="#3B6D11"/>
+      <path d="M22,68 Q34,50 34,22" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M22,68 Q46,56 52,32" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+    </svg>
+    <div class="nav-text-block">
+      <span class="nav-top">U.S. PAPER</span>
+      <span class="nav-bottom">GROUP</span>
+      <span class="nav-tag">RECYCLING BROKERS · EST. USA</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#materials">Materials</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-red-bar"></div>
+  <div class="hero-red-bar2"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-label">American Recycling Brokers</div>
+      <h1>Brokering a <em>Greener</em> America</h1>
+      <p class="hero-sub">U.S. Paper Group connects recycling generators with end markets across the country — handling logistics, transportation, and maximizing your revenue from paper, cardboard, and more.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Get a Free Quote</a>
+        <a href="#services" class="btn-outline">Our Services</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">U.S. Based Operations &amp; Transportation</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">All</div>
+        <div class="stat-label">Grades of Paper Accepted</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">Fast</div>
+        <div class="stat-label">Pickup &amp; Logistics</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>Old Corrugated Containers (OCC)</span><span class="dot">·</span>
+    <span>Mixed Paper</span><span class="dot">·</span>
+    <span>Office Paper</span><span class="dot">·</span>
+    <span>Newspaper</span><span class="dot">·</span>
+    <span>White Ledger</span><span class="dot">·</span>
+    <span>Cardboard</span><span class="dot">·</span>
+    <span>Kraft Paper</span><span class="dot">·</span>
+    <span>Book Stock</span><span class="dot">·</span>
+    <span>Old Corrugated Containers (OCC)</span><span class="dot">·</span>
+    <span>Mixed Paper</span><span class="dot">·</span>
+    <span>Office Paper</span><span class="dot">·</span>
+    <span>Newspaper</span><span class="dot">·</span>
+    <span>White Ledger</span><span class="dot">·</span>
+    <span>Cardboard</span><span class="dot">·</span>
+    <span>Kraft Paper</span><span class="dot">·</span>
+    <span>Book Stock</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Full-Service<br/>Recycling Brokerage</h2>
+    <p class="section-sub">From pickup to payment, we handle every step of the recycling process so you don't have to.</p>
+
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="52" height="52" rx="4" fill="#F0F4FA"/>
+          <path d="M26,10 A16,16 0 0,1 40,24" stroke="#0C447C" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="40,24 33,16 43,14" fill="#0C447C"/>
+          <path d="M40,24 A16,16 0 0,1 20,38" stroke="#0C447C" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="20,38 22,30 14,34" fill="#0C447C"/>
+          <path d="M20,38 A16,16 0 0,1 26,10" stroke="#3B6D11" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="26,10 30,18 20,16" fill="#3B6D11"/>
+        </svg>
+        <h3>Recycling Brokerage</h3>
+        <p>We broker all grades of recyclable paper and materials, connecting your business with the right end markets to maximize your revenue per ton.</p>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="52" height="52" rx="4" fill="#F0F4FA"/>
+          <rect x="8" y="28" width="28" height="14" rx="2" fill="#0C447C"/>
+          <rect x="36" y="32" width="10" height="10" rx="1" fill="#185FA5"/>
+          <rect x="38" y="28" width="6" height="6" rx="1" fill="#B5D4F4"/>
+          <circle cx="14" cy="44" r="4" fill="#333"/>
+          <circle cx="14" cy="44" r="2" fill="#666"/>
+          <circle cx="28" cy="44" r="4" fill="#333"/>
+          <circle cx="28" cy="44" r="2" fill="#666"/>
+          <circle cx="42" cy="44" r="4" fill="#333"/>
+          <circle cx="42" cy="44" r="2" fill="#666"/>
+        </svg>
+        <h3>Transportation &amp; Logistics</h3>
+        <p>We coordinate trucking and transportation through our extensive network of carriers, ensuring fast and efficient pickup at your facility.</p>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="52" height="52" rx="4" fill="#F0F4FA"/>
+          <rect x="10" y="18" width="32" height="22" rx="2" fill="#0C447C"/>
+          <rect x="14" y="22" width="10" height="6" rx="1" fill="#B5D4F4"/>
+          <rect x="28" y="22" width="10" height="14" rx="1" fill="#3B6D11" opacity="0.8"/>
+          <line x1="10" y1="32" x2="42" y2="32" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+          <rect x="18" y="10" width="16" height="10" rx="1" fill="#185FA5"/>
+        </svg>
+        <h3>Market Intelligence</h3>
+        <p>Our team monitors commodity markets daily to ensure you receive the most competitive pricing for your recyclable materials at all times.</p>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="52" height="52" rx="4" fill="#F0F4FA"/>
+          <circle cx="26" cy="26" r="16" fill="none" stroke="#0C447C" stroke-width="3"/>
+          <path d="M26,14 L26,26 L34,26" stroke="#B7202A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>Scheduled Pickup</h3>
+        <p>We set up recurring pickup schedules that work around your operations — daily, weekly, or on-demand — so your facility never gets backed up.</p>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="52" height="52" rx="4" fill="#F0F4FA"/>
+          <rect x="12" y="16" width="28" height="22" rx="2" fill="none" stroke="#0C447C" stroke-width="2.5"/>
+          <path d="M18,26 L23,31 L34,20" stroke="#3B6D11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>Waste Audits</h3>
+        <p>We conduct free waste audits at your facility to evaluate your recycling program and identify ways to increase recovery rates and revenue.</p>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="52" height="52" rx="4" fill="#F0F4FA"/>
+          <path d="M14,36 L14,20 L22,14 L38,14 L38,36 Z" fill="none" stroke="#0C447C" stroke-width="2.5" stroke-linejoin="round"/>
+          <line x1="20" y1="22" x2="32" y2="22" stroke="#0C447C" stroke-width="1.5"/>
+          <line x1="20" y1="27" x2="32" y2="27" stroke="#0C447C" stroke-width="1.5"/>
+          <line x1="20" y1="32" x2="28" y2="32" stroke="#B7202A" stroke-width="1.5"/>
+        </svg>
+        <h3>Compliance &amp; Reporting</h3>
+        <p>Receive detailed monthly reports on tonnage, material grades, and revenue — everything you need for sustainability reporting and compliance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="about">
+  <div class="section-inner">
+    <div class="section-label" style="color: var(--red);">Why U.S. Paper Group</div>
+    <h2 class="section-title">Your Revenue.<br/>Our Expertise.</h2>
+    <div class="why-grid reveal">
+      <ul class="why-list">
+        <li class="why-item">
+          <span class="why-num">01</span>
+          <div class="why-text">
+            <h4>Competitive Pricing</h4>
+            <p>We leverage our national network of buyers to ensure you always get the strongest market rate for your materials.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <span class="why-num">02</span>
+          <div class="why-text">
+            <h4>All Grades Accepted</h4>
+            <p>From OCC and mixed paper to white ledger and newspaper — we handle straight loads and combination loads of all grades.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <span class="why-num">03</span>
+          <div class="why-text">
+            <h4>Reliable Transportation</h4>
+            <p>Our transportation network ensures timely pickups. We bring the trucks — you don't have to arrange anything.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <span class="why-num">04</span>
+          <div class="why-text">
+            <h4>Trusted Partners</h4>
+            <p>We build long-term relationships with our clients. When you call, you speak to a real person who knows your account.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <span class="why-num">05</span>
+          <div class="why-text">
+            <h4>100% U.S. Operations</h4>
+            <p>We are a proudly American company servicing customers across the United States with a focus on domestic end markets.</p>
+          </div>
+        </li>
+      </ul>
+      <div class="why-right">
+        <div class="metric-card">
+          <div class="metric-big">All</div>
+          <div class="metric-label">Grades of paper &amp; recyclables accepted</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-big">Fast</div>
+          <div class="metric-label">Pickup scheduling — on your timeline</div>
+        </div>
+        <div class="metric-card" style="border-left-color: #3B6D11;">
+          <div class="metric-big">100%</div>
+          <div class="metric-label">American owned &amp; operated brokerage</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIALS -->
+<section class="materials" id="materials">
+  <div class="section-inner">
+    <div class="section-label">What We Accept</div>
+    <h2 class="section-title">Materials We Broker</h2>
+    <p class="section-sub">We handle all major grades of recyclable paper and fiber. Not sure if we take your material? Call us — we probably do.</p>
+
+    <div class="materials-grid reveal">
+      <div class="mat-card">
+        <span class="mat-icon">📦</span>
+        <h4>OCC / Cardboard</h4>
+        <p>Old Corrugated Containers — the most traded grade in the paper recycling market.</p>
+      </div>
+      <div class="mat-card">
+        <span class="mat-icon">📰</span>
+        <h4>Newspaper (ONP)</h4>
+        <p>Old Newsprint, a widely recycled fiber grade used in newsprint and tissue production.</p>
+      </div>
+      <div class="mat-card">
+        <span class="mat-icon">🗂️</span>
+        <h4>Office Paper</h4>
+        <p>Sorted white ledger, computer printout, and high-quality office paper grades.</p>
+      </div>
+      <div class="mat-card">
+        <span class="mat-icon">📄</span>
+        <h4>Mixed Paper</h4>
+        <p>A broad category of household and commercial paper not sorted into higher grades.</p>
+      </div>
+      <div class="mat-card">
+        <span class="mat-icon">📚</span>
+        <h4>Book Stock</h4>
+        <p>Paperback books, telephone directories, and similar fiber material.</p>
+      </div>
+      <div class="mat-card">
+        <span class="mat-icon">🧻</span>
+        <h4>Kraft Paper</h4>
+        <p>Brown paper bags, kraft wrapping, and corrugating medium fiber.</p>
+      </div>
+      <div class="mat-card">
+        <span class="mat-icon">📋</span>
+        <h4>Coated Stock</h4>
+        <p>Magazines, catalogs, and coated printing and writing papers.</p>
+      </div>
+      <div class="mat-card" style="border-color: var(--green);">
+        <span class="mat-icon">♻️</span>
+        <h4>Other Grades</h4>
+        <p>Not sure about your material? Contact us — we broker a wide variety of grades.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-inner">
+    <div class="section-label">Simple Process</div>
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">Getting started with U.S. Paper Group is straightforward. Here's how we turn your recyclables into revenue.</p>
+
+    <div class="process-steps reveal">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Contact Us</h4>
+        <p>Reach out by phone, email, or our website form. Tell us what materials you have and your volume.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Free Audit</h4>
+        <p>We evaluate your recyclables and program, then provide a competitive quote based on current market rates.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>We Arrange Pickup</h4>
+        <p>Our logistics team coordinates trucking and transportation directly to your facility.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>You Get Paid</h4>
+        <p>Receive prompt payment and a full report on tonnage, grade, and revenue generated.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <h2>Don't Leave Revenue on the Table</h2>
+  <p>Contact us today and find out how much your recyclables are worth.</p>
+  <a href="#contact" class="btn-white">Get a Free Quote Today</a>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-sub">Ready to turn your recyclables into revenue? Fill out the form and we'll be in touch within one business day.</p>
+
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div>
+            <h4>Phone</h4>
+            <p><a href="tel:2679349965" style="color:var(--navy);text-decoration:none;">(267) 934-9965</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <p><a href="mailto:uspapergroup@gmail.com" style="color:var(--navy);text-decoration:none;">uspapergroup@gmail.com</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🌐</div>
+          <div>
+            <h4>Website</h4>
+            <p>www.uspapergroup.net</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <h4>Location</h4>
+            <p>Roxborough-Manayunk, Philadelphia, PA</p>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="return false;">
+        <div class="form-row">
+          <input type="text" placeholder="First Name"/>
+          <input type="text" placeholder="Last Name"/>
+        </div>
+        <input type="email" placeholder="Email Address"/>
+        <input type="tel" placeholder="Phone Number"/>
+        <input type="text" placeholder="Company Name"/>
+        <select>
+          <option value="" disabled selected>Material Type</option>
+          <option>OCC / Cardboard</option>
+          <option>Newspaper (ONP)</option>
+          <option>Office Paper / White Ledger</option>
+          <option>Mixed Paper</option>
+          <option>Book Stock</option>
+          <option>Kraft Paper</option>
+          <option>Coated Stock</option>
+          <option>Other / Multiple Grades</option>
+        </select>
+        <textarea placeholder="Tell us about your volume, location, and any other details..."></textarea>
+        <button type="submit" class="btn-submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="nav-stripes">
+            <span class="s1"></span>
+            <span class="s2"></span>
+            <span class="s3"></span>
+          </div>
+          <svg width="24" height="30" viewBox="0 0 64 80" fill="none">
+            <path d="M22,68 Q4,44 8,20 Q20,2 36,10 Q54,2 58,24 Q64,50 40,68 Q30,75 22,68Z" fill="#3B6D11"/>
+            <path d="M22,68 Q34,50 34,22" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div class="nav-text-block">
+            <span class="nav-top" style="font-size:16px;">U.S. PAPER</span>
+            <span class="nav-bottom" style="font-size:16px;">GROUP</span>
+          </div>
+        </div>
+        <p>A proudly American recycling brokerage connecting businesses with the best end markets for their recyclable materials. Reliable, fast, and competitive.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Recycling Brokerage</a></li>
+          <li><a href="#services">Transportation</a></li>
+          <li><a href="#services">Waste Audits</a></li>
+          <li><a href="#services">Market Pricing</a></li>
+          <li><a href="#services">Reporting</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Materials</h5>
+        <ul>
+          <li><a href="#materials">OCC / Cardboard</a></li>
+          <li><a href="#materials">Newspaper</a></li>
+          <li><a href="#materials">Office Paper</a></li>
+          <li><a href="#materials">Mixed Paper</a></li>
+          <li><a href="#materials">All Grades</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#process">How It Works</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#contact">Get a Quote</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 U.S. Paper Group. All Rights Reserved. | Roxborough-Manayunk, Philadelphia, PA | (267) 934-9965</p>
+      <div class="footer-flags">
+        <div class="footer-flag" style="background:#B7202A;"></div>
+        <div class="footer-flag" style="background:#B7202A;"></div>
+        <div class="footer-flag" style="background:#fff;"></div>
+        <div class="footer-flag" style="background:#fff;"></div>
+        <div class="footer-flag" style="background:#0C447C;"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
